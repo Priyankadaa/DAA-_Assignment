@@ -1,0 +1,40 @@
+import java.util.*;
+
+public class Solution {
+
+    public static void miniMaxSum(long[] arr) {
+        long total = 0;
+
+        for(int i = 0; i < 5; i++) {
+            total += arr[i];
+        }
+
+        long minSum = total - arr[0];
+        long maxSum = total - arr[0];
+
+        for(int i = 1; i < 5; i++) {
+            long current = total - arr[i];
+
+            if(current < minSum) {
+                minSum = current;
+            }
+
+            if(current > maxSum) {
+                maxSum = current;
+            }
+        }
+
+        System.out.println(minSum + " " + maxSum);
+    }
+
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        long[] arr = new long[5];
+
+        for(int i = 0; i < 5; i++) {
+            arr[i] = sc.nextLong();
+        }
+
+        miniMaxSum(arr);
+    }
+}
